@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f0e9" />
+    <meta name="description" content="Ivana Vračar fotografiše proslave, poslovne i kulturne događaje u Istočnom Sarajevu i okolini. Pošaljite upit za termin." />
+    <title>Ivana Vračar — fotografija događaja</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="wordmark" href="#pocetna" aria-label="Ivana Vračar, početna">ivana<span>vračar</span></a>
+        <nav class="main-nav" aria-label="Glavna navigacija">
+          <a href="#galerija">Galerija</a>
+          <a href="#paketi">Paketi</a>
+          <a href="#kontakt">Kontakt</a>
+        </nav>
+        <a class="nav-book" href="#zakazivanje">Zakaži termin <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" aria-label="Otvori navigaciju" aria-expanded="false"><span></span><span></span></button>
+      </header>
+
+      <main>
+        <section class="hero" id="pocetna">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> PORTRETI, PORODICE I PRIČE</p>
+            <h1>Trenuci koji<br />ostaju <em>sa vama.</em></h1>
+            <p class="hero-intro">Fotografišem portrete, porodice i prirodu, kao i manje proslave i okupljanja. Opušteno, iskreno i bez žurbe.</p>
+            <a class="text-link" href="#galerija">Pogledajte moj rad <span aria-hidden="true">↓</span></a>
+            <div class="hero-note"><span class="note-star">✳</span><span>ISTOČNO SARAJEVO &amp; OKOLINA<br /><strong>TERMINI PO DOGOVORU</strong></span></div>
+          </div>
+          <div class="hero-image-wrap">
+            <img class="hero-image" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1400&q=85" alt="Porodica provodi vreme zajedno napolju" />
+            <div class="image-caption"><span>01 / 04</span><span>ZAJEDNO NAPOLJU</span></div>
+            <span class="image-stamp">I<br />V</span>
+          </div>
+          <a class="scroll-cue" href="#galerija" aria-label="Skroluj do galerije">↓</a>
+        </section>
+
+        <section class="booking-band" id="zakazivanje">
+          <div class="booking-heading">
+            <p class="eyebrow">PRVI KORAK</p>
+            <h2>Sačuvaj datum<br /><em>za svoju priču.</em></h2>
+            <p>Pošalji upit za termin. Javljam se u roku od jednog radnog dana.</p>
+            <div class="booking-smallprint"><span class="tiny-star">✳</span> Bez obaveze. Samo da vidimo da li smo pravi spoj.</div>
+          </div>
+          <form class="booking-form" id="booking-form">
+            <div class="field-row">
+              <label class="field">Tvoje ime<input name="name" autocomplete="name" placeholder="Kako da ti se obratim?" required /></label>
+              <label class="field">Email<input name="email" type="email" autocomplete="email" placeholder="ime@primer.com" required /></label>
+            </div>
+            <div class="field-row">
+              <label class="field">Vrsta fotografisanja<select name="session" required><option value="" disabled selected>Izaberi fotografisanje</option><option>Portret</option><option>Porodično fotografisanje</option><option>Fotografisanje u prirodi</option><option>Manja proslava ili okupljanje</option><option>Drugo</option></select></label>
+              <label class="field">Željeni datum<input name="date" id="booking-date" type="date" required /></label>
+            </div>
+            <label class="field">Još nešto što želiš da znam? <span class="optional">OPCIONO</span><textarea name="message" rows="2" placeholder="Povod, ideja ili samo osećaj koji želiš da zabeležimo..."></textarea></label>
+            <div class="form-bottom"><p class="form-privacy">Slanjem upita pristaješ da ti odgovorim<br />u vezi sa zakazivanjem.</p><button class="button-dark" type="submit">Pošalji upit <span aria-hidden="true">↗</span></button></div>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <section class="gallery-section" id="galerija">
+          <div class="section-topline"><p class="eyebrow">MALI ISJEČCI ŽIVOTA</p><a class="text-link" href="#zakazivanje">I tvoja priča može biti ovde <span aria-hidden="true">↗</span></a></div>
+          <div class="gallery-heading"><h2>Sačuvano <em>svetlom.</em></h2><p>Svaka galerija je drugačija.<br />Svaka je pomalo vaša.</p></div>
+          <div class="gallery-grid">
+            <figure class="gallery-item gallery-tall"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85" alt="Portret žene u prirodnom svetlu" loading="lazy" /><figcaption><span>01</span> Svoja</figcaption></figure>
+            <figure class="gallery-item gallery-wide"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" alt="Mirno jezero i planine u prirodi" loading="lazy" /><figcaption><span>02</span> U prirodi</figcaption></figure>
+            <figure class="gallery-item gallery-small"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=800&q=85" alt="Porodica u zajedničkoj šetnji" loading="lazy" /><figcaption><span>03</span> Naše vreme</figcaption></figure>
+            <figure class="gallery-item gallery-bottom"><img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=85" alt="Ljudi zajedno na opuštenoj proslavi" loading="lazy" /><figcaption><span>04</span> Lepo okupljanje</figcaption></figure>
+          </div>
+        </section>
+
+        <section class="packages-section" id="paketi">
+          <div class="packages-intro"><p class="eyebrow">JEDNOSTAVNO I LIČNO</p><h2>Vreme za ono<br />što je <em>važno.</em></h2><p>Svako fotografisanje počinje kratkim razgovorom. Zajedno biramo lokaciju, ritam i sve detalje.</p></div>
+          <div class="package-list">
+            <article class="package-row"><span class="package-index">01</span><div><h3>Portreti</h3><p>Prirodni portreti, sami ili sa dragim ljudima.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakaži portretno fotografisanje">↗</a></article>
+            <article class="package-row"><span class="package-index">02</span><div><h3>Porodice</h3><p>Zajednički trenuci, bez ukočenih poza.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakaži porodično fotografisanje">↗</a></article>
+            <article class="package-row"><span class="package-index">03</span><div><h3>Priroda</h3><p>Fotografisanje na otvorenom, u vašem ritmu.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakaži fotografisanje u prirodi">↗</a></article>
+            <article class="package-row"><span class="package-index">04</span><div><h3>Manji događaji</h3><p>Rođendani, proslave i opuštena okupljanja.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakaži fotografisanje manjeg događaja">↗</a></article>
+          </div>
+        </section>
+      </main>
+
+      <footer id="kontakt">
+        <a class="wordmark footer-mark" href="#pocetna">ivana<span>vračar</span></a>
+        <p>Portreti, porodice, priroda i manji događaji u Istočnom Sarajevu i okolini.</p>
+        <a class="footer-contact" href="mailto:arbinjaivana@yahoo.com">arbinjaivana@yahoo.com <span aria-hidden="true">↗</span></a>
+        <span class="copyright">© 2026 IVANA VRAČAR</span>
+      </footer>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

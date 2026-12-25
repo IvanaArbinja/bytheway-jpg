@@ -1,0 +1,136 @@
+@if (loginPage()) {
+  <div class="login-backdrop login-page" role="presentation">
+    <form class="login-panel" (ngSubmit)="login()">
+      <p class="eyebrow">UREĐIVANJE GALERIJE</p>
+      <h2>Prijava <em>urednika.</em></h2>
+      <label class="field">Korisničko ime<input name="username" [(ngModel)]="loginForm.username" autocomplete="username" required /></label>
+      <label class="field">Lozinka<input name="password" [(ngModel)]="loginForm.password" type="password" autocomplete="current-password" required /></label>
+      @if (loginError()) { <p class="login-error">{{ loginError() }}</p> }
+      <button class="button-dark login-submit" type="submit">Prijavite se <span aria-hidden="true">↗</span></button>
+      <a class="login-back" href="/">← Nazad na galeriju</a>
+    </form>
+  </div>
+} @else {
+<header class="topbar">
+  <a class="wordmark" href="#pocetna" aria-label="Ivana Vračar, početna">ivana<span>vračar</span></a>
+  <nav class="main-nav" [class.is-open]="menuOpen()" aria-label="Glavna navigacija">
+    <a href="#galerija" (click)="closeMenu()">Galerija</a>
+    <a href="#usluge" (click)="closeMenu()">Fotografisanja</a>
+    <a href="#kontakt" (click)="closeMenu()">Kontakt</a>
+  </nav>
+  <a class="nav-book" href="#zakazivanje">Zakažite termin <span aria-hidden="true">↗</span></a>
+  <button class="menu-toggle" type="button" aria-label="Otvori navigaciju" [attr.aria-expanded]="menuOpen()" (click)="menuOpen.set(!menuOpen())"><span></span><span></span></button>
+</header>
+
+<main>
+  <section class="hero" id="pocetna">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> FOTOGRAFIJA SA OSJEĆAJEM</p>
+      <h1>Trenuci koji<br />liče <em>na vas.</em></h1>
+      <p class="hero-intro">Portreti, porodice, priroda i manja okupljanja. Opušteno fotografisanje i uspomene koje ostaju.</p>
+      <a class="text-link" href="#galerija">Pogledajte galeriju <span aria-hidden="true">↓</span></a>
+      <div class="hero-note"><span class="note-star">✳</span><span>ISTOČNO SARAJEVO I OKOLINA<br /><strong>TERMINI PO DOGOVORU</strong></span></div>
+    </div>
+    <div class="hero-image-wrap">
+      <img class="hero-image" src="/photos/priroda.jpg" (error)="restorePreview($event, imageFallbacks.cover)" alt="Fotografisanje u prirodi pored mora" />
+      <span class="image-stamp">I<br />V</span>
+    </div>
+    <a class="scroll-cue" href="#galerija" aria-label="Pomjerite stranicu do galerije">↓</a>
+  </section>
+
+  <section class="booking-band" id="zakazivanje">
+    <div class="booking-heading">
+      <p class="eyebrow">PRVI KORAK</p>
+      <h2>Sačuvajmo datum<br /><em>za vašu priču.</em></h2>
+      <p>Pošaljite upit za termin. Javiću vam se čim budem u mogućnosti.</p>
+      <div class="booking-smallprint"><span class="tiny-star">✳</span> Upit ne obavezuje na rezervaciju.</div>
+    </div>
+    <form class="booking-form" (ngSubmit)="submitBooking()" #bookingForm="ngForm">
+      <div class="field-row">
+        <label class="field">Vaše ime<input name="name" [(ngModel)]="form.name" autocomplete="name" placeholder="Kako da vam se obratim?" required maxlength="120" /></label>
+        <label class="field">Email adresa<input name="email" [(ngModel)]="form.email" type="email" autocomplete="email" placeholder="ime@primjer.com" required maxlength="254" /></label>
+      </div>
+      <div class="field-row">
+        <label class="field">Vrsta fotografisanja<select name="session" [(ngModel)]="form.session" required><option value="" disabled>Odaberite fotografisanje</option><option>Portret</option><option>Porodično fotografisanje</option><option>Fotografisanje u prirodi</option><option>Manja proslava ili okupljanje</option><option>Drugo</option></select></label>
+        <label class="field">Željeni datum<input name="date" [(ngModel)]="form.date" type="date" [min]="today" required /></label>
+      </div>
+      <label class="field">Poruka <span class="optional">OPCIONO</span><textarea name="message" [(ngModel)]="form.message" rows="2" maxlength="2000" placeholder="Napišite nekoliko detalja o fotografisanju..."></textarea></label>
+      <div class="form-bottom"><p class="form-privacy">Slanjem upita pristajete da vam odgovorim<br />u vezi sa željenim terminom.</p><button class="button-dark" type="submit" [disabled]="submitting() || bookingForm.invalid">{{ submitting() ? 'Šaljem…' : 'Pošaljite upit' }} <span aria-hidden="true">↗</span></button></div>
+      <div class="form-status" [class.is-error]="statusType() === 'error'" role="status" aria-live="polite">{{ status() }}</div>
+    </form>
+  </section>
+
+  <section class="gallery-section" id="galerija">
+    <div class="section-topline"><p class="eyebrow">MALI ISJEČCI ŽIVOTA</p><a class="text-link" href="#zakazivanje">I vaša priča može biti ovdje <span aria-hidden="true">↗</span></a></div>
+    <div class="gallery-heading"><h2>Sačuvano <em>svjetlom.</em></h2><p>Svako fotografisanje je drugačije.<br />Svako je pomalo vaše.</p></div>
+    <div class="gallery-upload" [class.is-hidden]="!authenticated()">
+      <div>
+        <p class="upload-title">Dodajte nove fotografije</p>
+        <p class="upload-help">Izaberite jednu ili više slika sa uređaja. Prikazaće se odmah u galeriji.</p>
+      </div>
+      @if (authenticated()) {
+        <label class="upload-button">Odaberite slike<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple (change)="addImages($event)" /></label>
+        <button class="upload-clear" type="button" (click)="logout()">Odjava</button>
+      } @else {
+        <button class="upload-button" type="button" (click)="openLogin()">Prijava urednika</button>
+      }
+    </div>
+    @if (galleryError()) { <p class="login-error" role="alert">{{ galleryError() }}</p> }
+    <div class="gallery-controls" aria-label="Kontrole galerije">
+      <span>PRELISTAJTE GALERIJU</span>
+      <div>
+        <button type="button" aria-label="Prethodne fotografije" (click)="moveGallery(-1)">←</button>
+        <button type="button" aria-label="Sljedeće fotografije" (click)="moveGallery(1)">→</button>
+      </div>
+    </div>
+    <div class="gallery-carousel" #galleryTrack>
+      @for (image of galleryImages; track image) {
+        <figure class="gallery-slide"><img [src]="image" (click)="openLightbox(galleryImages.indexOf(image))" (error)="restorePreview($event, imageFallbacks.cover)" alt="Fotografija iz galerije" loading="lazy" /></figure>
+      }
+      @for (image of galleryUploads(); track image.id; let imageIndex = $index) {
+        <figure class="gallery-slide gallery-uploaded"><img [src]="imageUrl(image)" (click)="openLightbox(galleryImages.length + imageIndex)" alt="Fotografija iz galerije" /><button class="delete-image" type="button" [class.is-visible]="authenticated()" (click)="$event.stopPropagation(); deleteImage(image)" aria-label="Obriši fotografiju">×</button></figure>
+      }
+    </div>
+  </section>
+
+  <section class="packages-section" id="usluge">
+    <div class="packages-intro"><p class="eyebrow">JEDNOSTAVNO I LIČNO</p><h2>Vrijeme za ono<br />što je <em>važno.</em></h2><p>Prije fotografisanja dogovaramo lokaciju i detalje, a sve se odvija u opuštenom ritmu.</p></div>
+    <div class="package-list">
+      <article class="package-row"><span class="package-index">01</span><div><h3>Portreti</h3><p>Prirodni portreti, sami ili s dragim ljudima.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakažite portretno fotografisanje">↗</a></article>
+      <article class="package-row"><span class="package-index">02</span><div><h3>Porodice</h3><p>Zajednički trenuci, bez ukočenih poza.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakažite porodično fotografisanje">↗</a></article>
+      <article class="package-row"><span class="package-index">03</span><div><h3>Priroda</h3><p>Fotografisanje na otvorenom, u vašem ritmu.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakažite fotografisanje u prirodi">↗</a></article>
+      <article class="package-row"><span class="package-index">04</span><div><h3>Manji događaji</h3><p>Rođendani, proslave i opuštena okupljanja.</p></div><span class="package-time">PO DOGOVORU</span><a href="#zakazivanje" aria-label="Zakažite fotografisanje manjeg događaja">↗</a></article>
+    </div>
+  </section>
+</main>
+
+@if (activeImage(); as image) {
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Pregled fotografije" (click)="closeLightbox()">
+    <button class="lightbox-close" type="button" aria-label="Zatvori fotografiju" (click)="closeLightbox()">×</button>
+    <button class="lightbox-arrow lightbox-prev" type="button" aria-label="Prethodna fotografija" (click)="$event.stopPropagation(); moveLightbox(-1)">←</button>
+    <img class="lightbox-image" [src]="image" alt="Uvećana fotografija" (click)="$event.stopPropagation()" />
+    <button class="lightbox-arrow lightbox-next" type="button" aria-label="Sljedeća fotografija" (click)="$event.stopPropagation(); moveLightbox(1)">→</button>
+  </div>
+}
+
+@if (loginOpen()) {
+  <div class="login-backdrop" role="presentation" (click)="loginOpen.set(false)">
+    <form class="login-panel" (ngSubmit)="login()" (click)="$event.stopPropagation()">
+      <button class="login-close" type="button" aria-label="Zatvori prijavu" (click)="loginOpen.set(false)">×</button>
+      <p class="eyebrow">UREĐIVANJE GALERIJE</p>
+      <h2>Prijava <em>urednika.</em></h2>
+      <label class="field">Korisničko ime<input name="username" [(ngModel)]="loginForm.username" autocomplete="username" required /></label>
+      <label class="field">Lozinka<input name="password" [(ngModel)]="loginForm.password" type="password" autocomplete="current-password" required /></label>
+      @if (loginError()) { <p class="login-error">{{ loginError() }}</p> }
+      <button class="button-dark login-submit" type="submit">Prijavite se <span aria-hidden="true">↗</span></button>
+    </form>
+  </div>
+}
+
+<footer id="kontakt">
+  <a class="wordmark footer-mark" href="#pocetna">ivana<span>vračar</span></a>
+  <p>Portreti, porodice, priroda i manji događaji u Istočnom Sarajevu i okolini.</p>
+  <a class="footer-contact" href="mailto:arbinjaivana&#64;yahoo.com">arbinjaivana&#64;yahoo.com <span aria-hidden="true">↗</span></a>
+  <span class="copyright">© 2026 IVANA VRAČAR</span>
+</footer>
+}

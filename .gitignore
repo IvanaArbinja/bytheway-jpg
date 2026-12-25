@@ -1,0 +1,15 @@
+node_modules/
+.env
+backend/.env
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+backend/target/
+backend/data/
+backend/backend/
+
+# Originalne fotografije u punoj rezoluciji; sajt koristi public/photos
+frontend/public/images/
+
+data/
+dist/
