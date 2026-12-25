@@ -1,0 +1,10 @@
+.git
+**/.env
+**/node_modules
+**/dist
+frontend/.angular
+frontend/public/images
+backend/data
+backend/backend
+backend/target
+data

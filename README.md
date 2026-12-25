@@ -48,6 +48,21 @@ Testovi koriste bazu u memoriji i ne diraju prave podatke. Za testove frontenda 
 - Sajt koristi umanjene fotografije iz `frontend/public/photos/`. Originali u `frontend/public/images/` ostaju samo lokalno.
 - Sa Supabase-om bucket galerije mora biti javan, da bi se slike prikazale posjetiocima.
 
-## Objavljivanje
+## Objavljivanje (Render + Supabase)
 
-Produkcijska verzija frontenda očekuje `/api` na istoj adresi kao sajt. Ako je backend na drugom domenu, upišite njegovu adresu u `frontend/src/environments/environment.ts`, a na backendu postavite `FRONTEND_ORIGIN`. Hosting treba da za nepoznate putanje (npr. `/login`) vraća `index.html`.
+`Dockerfile` pakuje sajt i API u jedan servis, a `render.yaml` ga opisuje za Render.
+
+1. U Supabase-u, pod Storage, napravite **javni** bucket `gallery`.
+2. U Supabase-u otvorite Connect i uzmite podatke za **Session pooler** (port 5432). Direktna veza obično ne radi sa Render-a jer koristi IPv6.
+3. U Render-u izaberite New → Blueprint, povežite ovaj repozitorijum i unesite:
+
+| Varijabla | Vrijednost |
+| --- | --- |
+| `DATABASE_URL` | `jdbc:postgresql://<pooler-host>:5432/postgres?sslmode=require` (bez korisnika i lozinke) |
+| `DATABASE_USER` | `postgres.<project-ref>` |
+| `DATABASE_PASSWORD` | lozinka baze |
+| `SUPABASE_URL` | `https://<project-ref>.supabase.co` |
+| `SUPABASE_SECRET_KEY` | tajni serverski ključ (nikad javni) |
+| `GALLERY_PASSWORD` | duga lozinka za uređivanje galerije |
+
+Upiti se nalaze u tabeli `fotografija.booking_requests` (Supabase → Table Editor, šema `fotografija`). Tu šemu nemojte dodavati među izložene šeme u Data API podešavanjima.

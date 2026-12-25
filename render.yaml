@@ -1,0 +1,28 @@
+# Render Blueprint. Vrijednosti sa "sync: false" unose se u Render-u i nikad ne idu u repozitorijum.
+services:
+  - type: web
+    name: ivana-vracar
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: DATABASE_SCHEMA
+        value: fotografija
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: SUPABASE_BUCKET
+        value: gallery
+      - key: GALLERY_USERNAME
+        value: ivana
+      - key: GALLERY_PASSWORD
+        sync: false
